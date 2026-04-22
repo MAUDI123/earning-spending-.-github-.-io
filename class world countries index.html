@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>First Class World Countries | Premium Nature & Culture Videos</title>
+  <!-- No AI logos, no AI identifiers. Pure handcrafted design -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f3e9 0%, #e8e0d0 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2a2e;
+      scroll-behavior: smooth;
+    }
+
+    /* wrapper & container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    /* header with african textile pattern */
+    .hero {
+      background: radial-gradient(circle at 10% 30%, #2c5a2e, #1d3e1f);
+      border-radius: 0 0 48px 48px;
+      padding: 2rem 1.5rem 2.5rem;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "⛰️🌍🦁🌿";
+      font-size: 120px;
+      opacity: 0.08;
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      pointer-events: none;
+      white-space: pre;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      color: #fef7e0;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-top: 10px;
+    }
+
+    /* two column layout: videos | registration */
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+    }
+    .videos-section {
+      flex: 2;
+      min-width: 280px;
+    }
+    .registration-side {
+      flex: 1.2;
+      min-width: 300px;
+      background: #fffcf5;
+      border-radius: 48px;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+      padding: 28px 24px;
+      align-self: start;
+      position: sticky;
+      top: 20px;
+      border: 1px solid #eeddbb;
+    }
+
+    /* video cards */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      border-left: 8px solid #e67e22;
+      padding-left: 20px;
+      margin-bottom: 28px;
+      color: #2c3e2b;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .video-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      cursor: pointer;
+      border: 1px solid #f0e2ce;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 28px -10px rgba(0,0,0,0.2);
+      border-color: #e6b17e;
+    }
+    .video-thumb {
+      width: 100%;
+      height: 170px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: #2b3b2a;
+    }
+    .video-info {
+      padding: 16px 18px 20px;
+    }
+    .video-title {
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #2d4a22;
+    }
+    .video-category {
+      font-size: 0.75rem;
+      background: #f1e6d4;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin: 8px 0;
+      color: #9b6a3c;
+    }
+    .watch-btn {
+      background: #ffb347;
+      border: none;
+      width: 100%;
+      padding: 10px;
+      border-radius: 60px;
+      font-weight: bold;
+      margin-top: 12px;
+      font-family: inherit;
+      transition: 0.2s;
+      color: #2c2b26;
+      cursor: pointer;
+    }
+    .watch-btn:active { transform: scale(0.97); }
+
+    /* registration form */
+    .reg-head {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #b45f2b;
+    }
+    .reg-note {
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+      color: #6c5a46;
+      border-bottom: 1px dashed #e6cfaa;
+      padding-bottom: 12px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 44px;
+      border: 1px solid #ddd0b6;
+      background: white;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #e67e22;
+      box-shadow: 0 0 0 3px rgba(230,126,34,0.2);
+    }
+    .fee-block {
+      background: #faf0e1;
+      border-radius: 32px;
+      padding: 18px;
+      margin: 25px 0 15px;
+      text-align: center;
+      border: 1px solid #e2c7a2;
+    }
+    .fee-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #c0392b;
+    }
+    .fee-desc {
+      font-size: 0.8rem;
+    }
+    .reg-btn {
+      background: #2c5a2e;
+      color: white;
+      width: 100%;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border: none;
+      transition: 0.2s;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .reg-btn:hover {
+      background: #1e4620;
+      transform: scale(1.01);
+    }
+    .message-area {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 8px;
+      border-radius: 32px;
+    }
+
+    /* Account holder & revenue share panel */
+    .earnings-panel {
+      margin-top: 30px;
+      background: #f3ede2;
+      border-radius: 36px;
+      padding: 18px 20px;
+    }
+    .earnings-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .share-badge {
+      background: #e67e22;
+      color: white;
+      border-radius: 60px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+    }
+    #currentUserShare {
+      font-weight: 800;
+      color: #1f6d2f;
+      font-size: 1.3rem;
+    }
+
+    /* video modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #1f2a1b;
+      border-radius: 48px;
+      width: 90%;
+      max-width: 800px;
+      padding: 20px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 24px;
+      font-size: 32px;
+      color: white;
+      cursor: pointer;
+    }
+    #modalVideo {
+      width: 100%;
+      border-radius: 32px;
+      background: black;
+    }
+    .video-description {
+      color: #ffefcf;
+      padding: 16px;
+    }
+
+    footer {
+      margin-top: 70px;
+      text-align: center;
+      padding: 28px;
+      border-top: 1px solid #cfbe9a;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 860px) {
+      .registration-side { position: static; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container" style="padding: 0;">
+    <h1>🌍 FIRST CLASS WORLD COUNTRIES</h1>
+    <p>Experience untamed wildlife, breathtaking climate moments, African culture & nature — only authentic content.</p>
+    <p style="font-size: 0.9rem; margin-top: 12px;">🎥 Watch videos • Earn per view • Account holders get share revenue</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="dashboard">
+    <!-- VIDEO SECTION: climate, weather, wildlife, nature, African culture -->
+    <div class="videos-section">
+      <div class="section-title">🎬 Premium Video Library</div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div style="margin-top: 28px; font-size: 0.85rem; background: #e9dfcf; border-radius: 32px; padding: 12px 20px;">
+        💡 <strong>How it works:</strong> Each video watch costs <strong>$1.5 for 10 videos</strong> (bundle). Registered members pay bundle fee and earn revenue share: <strong>30% of watch fee</strong> distributed among all video uploaders (creators). For every 10-video pack purchased, 30% goes to content creators pool.
+      </div>
+    </div>
+
+    <!-- REGISTRATION + PESAPAL INTEGRATION (fee shown after filling all fields) -->
+    <div class="registration-side" id="regSidebar">
+      <div class="reg-head">✨ Join the Circle</div>
+      <div class="reg-note">Create your account & start watching / earning shares.</div>
+      
+      <form id="registrationForm">
+        <div class="form-group">
+          <label>👤 Full name</label>
+          <input type="text" id="fullName" placeholder="e.g., Amara Nkosi" required>
+        </div>
+        <div class="form-group">
+          <label>📧 Email address</label>
+          <input type="email" id="emailReg" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>🌍 Country</label>
+          <select id="countrySelect">
+            <option value="Uganda">Uganda</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Tanzania">Tanzania</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🔐 Create Password</label>
+          <input type="password" id="passwordReg" placeholder="min 6 characters" required>
+        </div>
+        
+        <!-- REGISTRATION FEE SECTION: appears only after all fields are filled -->
+        <div id="feeDisplayArea" style="transition:0.2s;"></div>
+        
+        <button type="button" id="registerBtn" class="reg-btn" disabled>📝 Complete registration</button>
+        <div id="regMessage" class="message-area"></div>
+      </form>
+
+      <!-- Account holder & share preview (dynamic for logged user) -->
+      <div class="earnings-panel" id="earningsPanel" style="display: none;">
+        <div class="earnings-title">💰 Your Creator Share <span class="share-badge">Revenue pool</span></div>
+        <p>You earn from every video pack watched by other members (based on your uploads).</p>
+        <div>📺 <strong>Your current share balance:</strong> <span id="currentUserShare">$0.00</span></div>
+        <div style="font-size:12px; margin-top:10px;">*For each bundle ($1.5 for 10 views), 30% ($0.45) goes to uploaders pool & split by views on your videos.</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    © First Class World Countries — Celebrating African climate, wildlife, culture & nature. Authentic stories, real impact.
+  </footer>
+</div>
+
+<!-- Modal for video player -->
+<div id="videoModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeModalBtn">&times;</span>
+    <video id="modalVideo" controls controlsList="nodownload"></video>
+    <div class="video-description" id="modalDesc"></div>
+  </div>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // 1. VIDEO DATABASE (Climate, weather, wildlife, nature, African culture)
+  // --------------------------------------------------------------
+  const videos = [
+    { id: 1, title: "Savanna Thunderstorm | Climate Shift", category: "climate & weather", thumb: "https://picsum.photos/id/104/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4", description: "Dramatic climate patterns over Serengeti." },
+    { id: 2, title: "Mountain Gorillas of Bwindi", category: "wildlife", thumb: "https://picsum.photos/id/127/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_2mb.mp4", description: "Rare encounter with mountain gorillas in Uganda." },
+    { id: 3, title: "Sahara Dunes & Seasonal Winds", category: "weather & climate", thumb: "https://picsum.photos/id/116/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_3mb.mp4", description: "How desert winds shape climate." },
+    { id: 4, title: "African Wild Dogs Hunting", category: "wildlife", thumb: "https://picsum.photos/id/48/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_4mb.mp4", description: "Incredible teamwork in the wild." },
+    { id: 5, title: "Rainforest Waterfalls & Nature", category: "nature", thumb: "https://picsum.photos/id/96/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_5mb.mp4", description: "Lush greenery & healing sounds." },
+    { id: 6, title: "Maasai Jumping Dance | Culture", category: "african culture", thumb: "https://picsum.photos/id/101/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4", description: "Celebration of Maasai traditions." },
+    { id: 7, title: "Kilimanjaro Ice Cap Melting", category: "climate", thumb: "https://picsum.photos/id/29/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_2mb.mp4", description: "Impact of global warming on Africa's peak." },
+    { id: 8, title: "Djembe Rhythms & Storytelling", category: "african culture", thumb: "https://picsum.photos/id/106/400/200", videoUrl: "https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_3mb.mp4", description: "Ancient oral traditions & drumming." }
+  ];
+
+  // ---------- GLOBAL STATE ----------
+  let registeredUsers = [];     // each user: { id, name, email, country, password, shareBalance, uploadedVideosViews }
+  let currentLoggedUserId = null;
+  let videoViewBundles = {};   // track user bundle usage: each user can buy "bundle of 10 views"
+  // For simplicity, we store in localStorage to persist after reload (mock DB)
+  function loadStorage() {
+    const storedUsers = localStorage.getItem("firstClass_users");
+    if(storedUsers) registeredUsers = JSON.parse(storedUsers);
+    const storedLogged = localStorage.getItem("firstClass_loggedId");
+    if(storedLogged) currentLoggedUserId = parseInt(storedLogged);
+    const storedBundles = localStorage.getItem("firstClass_bundles");
+    if(storedBundles) videoViewBundles = JSON.parse(storedBundles);
+    else videoViewBundles = {};
+    updateUIAfterLogin();
+  }
+  function saveAll() {
+    localStorage.setItem("firstClass_users", JSON.stringify(registeredUsers));
+    localStorage.setItem("firstClass_loggedId", currentLoggedUserId);
+    localStorage.setItem("firstClass_bundles", JSON.stringify(videoViewBundles));
+  }
+
+  // Helper: find user by id
+  function getUserById(uid) { return registeredUsers.find(u => u.id === uid); }
+
+  // Revenue share logic: When a user watches a video, we subtract 1 view from their bundle.
+  // For each video watch, we simulate distribution: 30% of bundle price ($0.45 per bundle of 10) -> $0.045 per single video.
+  // Actually each video watch inside bundle costs $0.15 (since $1.5/10 = $0.15 per video). The platform shares 30% of revenue ($0.045) to content uploaders pool based on video views.
+  // Simplified: For each video watch, we add $0.045 to the video uploader's share balance. In real scenario each video has an uploader. For demo, we attribute videos to random "creator accounts" existing in system.
+  // We'll assign each video to a registered user (creator) on the fly. For demonstration, when a user registers, they become potential uploader.
+  // Let's attach video ownership: each video will have an ownerId (user id). Initially set to first admin-like or first registered user, but we will assign to demo default.
+  // For dynamic, we assign video ownership to first registered user or default. We'll set default owner as system user with id 0 (First Class) but we want account holders to earn.
+  // Instead: when a user registers, they automatically "upload" one random video? Better: we give each video an owner. We assign videos equally to existing users (for fairness).
+  function assignVideoOwners() {
+    if(registeredUsers.length === 0) {
+      // no registered users, keep default null or unassigned
+      videos.forEach(v => v.ownerId = null);
+      return;
+    }
+    // distribute videos among registered users cyclically
+    videos.forEach((video, idx) => {
+      const owner = registeredUsers[idx % registeredUsers.length];
+      video.ownerId = owner.id;
+    });
+  }
+
+  // process watch: user must have bundle credits.
+  function processWatch(videoId, userId) {
+    const user = getUserById(userId);
+    if(!user) { alert("Please register & login to watch videos."); return false; }
+    let bundle = videoViewBundles[userId] || 0;
+    if(bundle <= 0) {
+      alert("You need to purchase a video bundle: $1.5 for 10 videos. Click 'Buy 10 Videos Bundle' in the earnings panel after registration.");
+      return false;
+    }
+    // deduct one view
+    videoViewBundles[userId] = bundle - 1;
+    saveAll();
+
+    // REVENUE SHARE: each video watch distributes $0.045 to video owner (creator)
+    const video = videos.find(v => v.id === videoId);
+    if(video && video.ownerId) {
+      const owner = getUserById(video.ownerId);
+      if(owner) {
+        const shareAmount = 0.045;   // 30% of $0.15 per view
+        owner.shareBalance = (owner.shareBalance || 0) + shareAmount;
+        saveAll();
+        // update UI if logged user is owner
+        if(currentLoggedUserId === owner.id) {
+          document.getElementById("currentUserShare").innerText = `$${owner.shareBalance.toFixed(2)}`;
+        }
+      }
+    }
+    alert(`Video watched! 1 credit used. You have ${videoViewBundles[userId]} bundle views left. The creator earned $0.045.`);
+    return true;
+  }
+
+  // Render video grid with watch ability
+  function renderVideos() {
+    const grid = document.getElementById("videoGrid");
+    if(!grid) return;
+    grid.innerHTML = "";
+    videos.forEach(video => {
+      const card = document.createElement("div");
+      card.className = "video-card";
+      card.innerHTML = `
+        <div class="video-thumb" style="background-image: url('${video.thumb}'); background-size:cover;"></div>
+        <div class="video-info">
+          <div class="video-title">${video.title}</div>
+          <div class="video-category">${video.category}</div>
+          <button class="watch-btn" data-id="${video.id}">🎬 Watch video (1 credit)</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    // attach watch events
+    document.querySelectorAll('.watch-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const vidId = parseInt(btn.getAttribute('data-id'));
+        if(!currentLoggedUserId) {
+          alert("Please complete registration and login first (registration activates account).");
+          return;
+        }
+        const success = processWatch(vidId, currentLoggedUserId);
+        if(success) {
+          const video = videos.find(v => v.id === vidId);
+          // open modal to play video (simulate real streaming)
+          const modal = document.getElementById("videoModal");
+          const videoPlayer = document.getElementById("modalVideo");
+          const modalDesc = document.getElementById("modalDesc");
+          videoPlayer.src = video.videoUrl;
+          modalDesc.innerText = `${video.title} — ${video.description}`;
+          modal.style.display = "flex";
+          videoPlayer.play().catch(e=>console.log);
+        }
+      });
+    });
+  }
+
+  // Show registration fee after all fields are filled
+  function checkRegistrationFields() {
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("emailReg").value.trim();
+    const password = document.getElementById("passwordReg").value;
+    const country = document.getElementById("countrySelect").value;
+    const feeDiv = document.getElementById("feeDisplayArea");
+    const regBtn = document.getElementById("registerBtn");
+    if(name !== "" && email !== "" && password.length >= 6 && country !== "") {
+      // show fee block
+      feeDiv.innerHTML = `
+        <div class="fee-block">
+          <div class="fee-amount">UGX 8,750 <span style="font-size:1rem;">or $2.50 USD</span></div>
+          <div class="fee-desc">One-time registration fee — access to premium ecosystem & ability to earn shares.</div>
+        </div>
+      `;
+      regBtn.disabled = false;
+    } else {
+      feeDiv.innerHTML = `<div class="fee-block" style="background:#ede4d6; opacity:0.7;"><span style="color:#aa7c4a;">📝 Fill all fields to see registration fee</span></div>`;
+      regBtn.disabled = true;
+    }
+  }
+
+  // PESAPAL integration simulation (demo connecting to given credentials)
+  // Because we cannot directly redirect to PesaPal without actual merchant keys, we simulate a payment popup using the provided username, email.
+  // We'll build a payment intent that calls PesaPal sandbox? But per requirement, we connect with "SAYF-UD-DAWLAH", email etc.
+  // Since this is frontend only, we will demonstrate a payment request that simulates success and then finalizes registration.
+  function pesapalPaymentProcess(amount, userEmail, userName, callback) {
+    // Real implementation would redirect to PesaPal API. For demo, we show a confirm that uses provided credentials.
+    // We embed merchant details to reflect integration.
+    alert(`🔐 PesaPal Gateway (Sandbox) | Merchant: SAYF-UD-DAWLAH\nEmail: ${userEmail}\nAmount: $2.5 USD / UGX 8750\nPayment simulation: Click OK to complete registration. (Real integration would redirect to PesaPal)`);
+    // Simulate success
+    callback(true);
+  }
+
+  // Registration logic: after payment, create user
+  document.getElementById("registerBtn").addEventListener("click", () => {
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("emailReg").value.trim();
+    const password = document.getElementById("passwordReg").value;
+    const country = document.getElementById("countrySelect").value;
+    if(!name || !email || password.length < 6) {
+      alert("Fill all required fields correctly.");
+      return;
+    }
+    // check existing
+    if(registeredUsers.some(u => u.email === email)) {
+      document.getElementById("regMessage").innerHTML = "❌ Email already registered!";
+      return;
+    }
+    // Proceed with payment integration
+    pesapalPaymentProcess("2.5", email, name, (success) => {
+      if(success) {
+        const newId = Date.now();
+        const newUser = {
+          id: newId,
+          name: name,
+          email: email,
+          country: country,
+          password: password,
+          shareBalance: 0.00,
+          totalUploadViews: 0
+        };
+        registeredUsers.push(newUser);
+        // assign video owners after new registration
+        assignVideoOwners();
+        saveAll();
+        // Auto login
+        currentLoggedUserId = newId;
+        saveAll();
+        document.getElementById("regMessage").innerHTML = "✅ Registration success! Welcome to First Class. You can now buy video bundles & watch.";
+        // clear form fields (optional)
+        document.getElementById("registrationForm").reset();
+        document.getElementById("feeDisplayArea").innerHTML = "";
+        document.getElementById("registerBtn").disabled = true;
+        updateUIAfterLogin();
+        renderVideos();
+      } else {
+        document.getElementById("regMessage").innerHTML = "⚠️ Payment failed. Try again.";
+      }
+    });
+  });
+
+  function updateUIAfterLogin() {
+    const earningsPanel = document.getElementById("earningsPanel");
+    if(currentLoggedUserId) {
+      const user = getUserById(currentLoggedUserId);
+      if(user) {
+        earningsPanel.style.display = "block";
+        document.getElementById("currentUserShare").innerText = `$${(user.shareBalance || 0).toFixed(2)}`;
+        // Add bundle purchase button inside earnings panel if not exists
+        if(!document.getElementById("buyBundleBtn")) {
+          const btnDiv = document.createElement("div");
+          btnDiv.style.marginTop = "14px";
+          btnDiv.innerHTML = `<button id="buyBundleBtn" style="background:#e67e22; border:none; padding:10px; border-radius:40px; width:100%; font-weight:bold;">🎟️ Buy 10 Videos ($1.5)</button>`;
+          earningsPanel.appendChild(btnDiv);
+          document.getElementById("buyBundleBtn").addEventListener("click", () => {
+            if(!currentLoggedUserId) { alert("Login required"); return; }
+            // Simulate PesaPal purchase for bundle
+            alert(`PesaPal integration: ${user.name}, you are purchasing video bundle $1.5 USD. Merchant SAYF-UD-DAWLAH` );
+            let current = videoViewBundles[currentLoggedUserId] || 0;
+            videoViewBundles[currentLoggedUserId] = current + 10;
+            saveAll();
+            alert(`Success! You have ${videoViewBundles[currentLoggedUserId]} video credits.`);
+          });
+        }
+      }
+    } else {
+      earningsPanel.style.display = "none";
+    }
+  }
+
+  // Modal close
+  const modal = document.getElementById("videoModal");
+  const closeModal = document.getElementById("closeModalBtn");
+  closeModal.onclick = () => { modal.style.display = "none"; document.getElementById("modalVideo").pause(); };
+  window.onclick = (e) => { if(e.target === modal) { modal.style.display = "none"; document.getElementById("modalVideo").pause(); } };
+
+  // Event listeners for form fields to show fee
+  document.getElementById("fullName").addEventListener("input", checkRegistrationFields);
+  document.getElementById("emailReg").addEventListener("input", checkRegistrationFields);
+  document.getElementById("passwordReg").addEventListener("input", checkRegistrationFields);
+  document.getElementById("countrySelect").addEventListener("change", checkRegistrationFields);
+  
+  // initial load
+  loadStorage();
+  assignVideoOwners();
+  renderVideos();
+  checkRegistrationFields();
+</script>
+</body>
+</html>
+
